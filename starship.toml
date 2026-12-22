@@ -1,0 +1,92 @@
+scan_timeout = 1000
+add_newline = false
+
+format = """
+$cmd_duration  $directory $python$git_branch$git_status
+$character"""
+
+# --- MODUL PYTHON (Virtual Env) ---
+[python]
+symbol = " "
+format = '[](bold fg:#00E5FF)[$symbol$virtualenv]($style)[](bold fg:#00E5FF) '
+style = "bg:#00E5FF fg:#090F0C bold"
+
+# --- MODUL CHARACTER ---
+[character]
+success_symbol = "[♥️ 🇵🇸](bold fg:#39FF14) "
+error_symbol = "[ ](bold fg:#FF3333) "
+
+# --- MODUL DIRECTORY ---
+[directory]
+home_symbol = "  "
+read_only = "  "
+style = "bg:#39FF14 fg:#090F0C bold"
+truncation_length = 6
+truncation_symbol = " ••/"
+format = '[](bold fg:#39FF14)[$path]($style)[](bold fg:#39FF14)'
+
+[directory.substitutions]
+"Desktop" = "  "
+"Documents" = "  "
+"Downloads" = "  "
+"Music" = "  "
+"Pictures" = "  "
+"Videos" = "  "
+
+# --- MODUL GIT ---
+[git_branch]
+style = "bg:#00FFCC fg:#090F0C bold"
+symbol = " "
+truncation_length = 12
+truncation_symbol = ""
+format = "[](bold fg:#00FFCC)[$symbol$branch(:$remote_branch)]($style)[](bold fg:#00FFCC)"
+
+[git_commit]
+commit_hash_length = 4
+tag_symbol = " "
+
+[git_state]
+format = '[\($state( $progress_current of $progress_total)\)]($style) '
+cherry_pick = "[🍒 PICKING](bold fg:#FF3333)"
+
+[git_status]
+conflicted = " 🏳 "
+ahead = "   "
+behind = "   "
+diverged = "  "
+untracked = " 🤷 "
+stashed = " 📥 "
+modified = " 📝 "
+staged = '[++\($count\)](green)'
+renamed = " ✍️ "
+deleted = " 🗑️ "
+
+# --- MODUL LAINNYA ---
+[cmd_duration]
+min_time = 0
+format = '[](bold fg:#FFCC00)[   $duration](bold bg:#FFCC00 fg:#0A0B0D)[](bold fg:#FFCC00)'
+
+[hostname]
+ssh_only = false
+format =  "[•$hostname](bg:#00FFCC bold fg:#0A0B0D)[](bold fg:#00FFCC)"
+trim_at = ".companyname.com"
+disabled = false
+
+[username]
+style_user = "bold bg:#00FFCC fg:#0A0B0D"
+style_root = "bold bg:#FF0055 fg:#FFFFFF"
+format = "[](bold fg:#00FFCC)[👤 $user]($style)"
+disabled = false
+show_always = false
+
+[package]
+disabled = true
+
+[line_break]
+disabled = false
+
+[memory_usage]
+disabled = true
+
+[time]
+disabled = true
